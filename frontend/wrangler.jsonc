@@ -1,0 +1,13 @@
+// Cloudflare Workers static assets deployment for the PGNest frontend.
+// Build first (npm run build), then deploy with Wrangler.
+// Docs: https://developers.cloudflare.com/workers/static-assets/
+{
+  "name": "pg-nest",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    // Vite's production build output
+    "directory": "./dist",
+    // Client-side routing: unknown paths serve index.html
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -54,9 +54,19 @@ data/*.js          ← fictional seed data (removed in Phase 2)
 3. Replace each `mockResponse(...)` with an `apiRequest(...)` call.
 4. Replace the demo session in `authService.js` with real token-based authentication.
 
-## Deployment note
+## Deployment (Cloudflare Workers static assets)
 
-The app uses client-side routing. Any static host must send unknown paths to `index.html` (SPA fallback).
+`frontend/wrangler.jsonc` deploys the Vite build as a Worker named `pg-nest`. It serves `./dist` and uses `not_found_handling: "single-page-application"`, so deep links like `/tenant/payments` load `index.html`. No Worker script, bindings or secrets are needed.
+
+```bash
+cd frontend
+npm ci
+npm run build
+npx wrangler login     # once per machine
+npx wrangler deploy
+```
+
+Any other static host also needs an SPA fallback that sends unknown paths to `index.html`.
 
 ## Verification
 
