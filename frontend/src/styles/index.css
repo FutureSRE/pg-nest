@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Calm deep-teal brand palette */
+  --color-brand-50: #eef7f7;
+  --color-brand-100: #d5ecec;
+  --color-brand-200: #aedada;
+  --color-brand-300: #7cc1c2;
+  --color-brand-400: #4aa1a4;
+  --color-brand-500: #2f8589;
+  --color-brand-600: #256b70;
+  --color-brand-700: #22575c;
+  --color-brand-800: #20484c;
+  --color-brand-900: #1e3d41;
+  --color-brand-950: #0f2629;
+
+  /* Warm accent used sparingly for highlights */
+  --color-accent-50: #fdf8ec;
+  --color-accent-100: #f9ecc9;
+  --color-accent-300: #f2b84b;
+  --color-accent-400: #ee9f25;
+  --color-accent-500: #e0801a;
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-in: slide-in 0.25s ease-out;
+  --animate-scale-in: scale-in 0.18s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-700;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-slate-900 tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-slate-300) transparent;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
